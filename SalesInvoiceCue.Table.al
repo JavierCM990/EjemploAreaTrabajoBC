@@ -37,4 +37,18 @@ table 50130 "Sales Invoice Cue"
         }
     }
 
+    procedure CalcSalesThisMonthAmount() Amount: Decimal
+    var
+        CustLedgerEntry: Record "Cust. Ledger Entry";
+        CustomLedgEntrySales: Query "Custom Ledg. Entry Sales";
+    begin
+        CustomLedgEntrySales.SetRange(DocumentTypeFilter, CustLedgerEntry."Document Type"::Invoice);
+        CustomLedgEntrySales.SetRange(PostingDateFilter, CalcDate('<-CM>', Workdate()), Workdate());
+
+        CustomLedgEntrySales.Open();
+        if CustomLedgEntrySales.Read() then
+            Amount := CustomLedgEntrySales.SumSalesLCY;
+        CustomLedgEntrySales.Close();
+    end;
+
 }

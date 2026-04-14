@@ -26,6 +26,7 @@ page 50130 "Sales Invoice Activities"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Ventas de este mes';
+                    DrillDownPageId = "Customer Ledger Entries";
                 }
             }
         }
@@ -37,5 +38,10 @@ page 50130 "Sales Invoice Activities"
             Rec.Init();
             Rec.Insert();
         end;
+    end;
+
+    trigger OnAfterGetRecord()
+    begin
+        Rec."Sales this Month" := Rec.CalcSalesThisMonthAmount();
     end;
 }
