@@ -1,3 +1,6 @@
+## Repositorio
+https://github.com/JavierCM990/EjemploAreaTrabajoBC
+
 # Ejemplo Área de trabajo BC
 
 Ejercicio de Business Central desarrollado en AL.
